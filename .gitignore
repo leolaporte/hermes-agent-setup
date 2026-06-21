@@ -1,0 +1,16 @@
+# Secrets — never commit these
+.env
+.env.*
+*.key
+*.pem
+secrets/
+credentials/
+*token*
+
+# OS / editor cruft
+.DS_Store
+*.swp
+*.swo
+*~
+__pycache__/
+*.pyc
