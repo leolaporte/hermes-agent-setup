@@ -1,5 +1,8 @@
 # Leo's Hermes Agent Setup
 
+> [!IMPORTANT]
+> **Archived historical snapshot — June 2026.** This repository documents an earlier version of my Hermes setup. It is not actively maintained, and commands may be outdated. Use the [official Hermes documentation](https://hermes-agent.nousresearch.com/docs/) for current installation and security guidance.
+
 This is **Leo Laporte's** personal [Hermes Agent](https://github.com/NousResearch/hermes-agent) configuration — an idiosyncratic, over-built, local-first AI agent setup that runs 24/7 on his own hardware. It's grown organically into something elaborate and very specific to how Leo works. **It is not a minimal install.** But every piece of it earns its keep, and together they turn a chatbot into something closer to a persistent external brain that's available from his terminal, browser, phone, watch, and speakers.
 
 This repo exists so friends (and anyone curious) can see what's possible, then follow the included **[setup guide](hermes-setup-guide.md)** to get the foundation running and decide how far down the rabbit hole they want to go.
@@ -42,7 +45,7 @@ A custom bridge (**Obi-Wan Core**) connects the agent to:
 - Apple Watch & iPhone (voice messages, quick queries via Shortcuts)
 - Rabbit R1
 - ESP32 microcontrollers
-- **Sonos speakers** — a voice server routes spoken replies to the right room (Kitchen, Bedroom, Studio)
+- **Sonos speakers** — a voice server routes spoken replies to the appropriate room
 
 ### 🗃️ Layered, persistent memory (the external brain)
 Not one memory store — several, each for a different kind of knowledge:

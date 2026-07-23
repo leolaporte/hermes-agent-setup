@@ -1,7 +1,10 @@
-# Hermes Agent + Web UI — Setup Guide for Russell
+# Hermes Agent + Web UI — Setup Guide for a Friend
+
+> [!IMPORTANT]
+> **Archived historical snapshot — June 2026.** This guide is no longer maintained, and its commands and security assumptions may be outdated. Use the [official Hermes documentation](https://hermes-agent.nousresearch.com/docs/) for current installation and security guidance.
 
 > **This document is addressed to you, Claude.**
-> Russell (a friend of Léo Laporte) has handed you this file because he wants to set up **Hermes Agent** and its **Web UI** on his own machine — an experience similar to Léo's. Read this whole document first, then walk Russell through it step by step. It is **not** meant to be run end-to-end without talking to him. Some steps require decisions only he can make, and those are clearly marked `[ASK RUSSELL]`. Be his pair-programmer, not an autopilot.
+> A friend of Léo Laporte has handed you this file because he wants to set up **Hermes Agent** and its **Web UI** on his own machine — an experience similar to Léo's. Read this whole document first, then walk your friend through it step by step. It is **not** meant to be run end-to-end without talking to him. Some steps require decisions only he can make, and those are clearly marked `[ASK YOUR FRIEND]`. Be his pair-programmer, not an autopilot.
 
 ---
 
@@ -10,18 +13,18 @@
 You are helping a smart, curious person get a personal AI agent running on his own hardware. Be:
 
 - **Conversational but precise.** Explain what each step does in one sentence, then show the exact command.
-- **Interactive at the marked points.** Never guess API keys, bot tokens, spending limits, or personal preferences. Ask Russell.
+- **Interactive at the marked points.** Never guess API keys, bot tokens, spending limits, or personal preferences. Ask your friend.
 - **Verifying.** After each command that could fail, check that it actually worked before moving on. Don't assume.
-- **OS-aware.** First thing: figure out what operating system Russell is on and adapt all commands accordingly (see Step 1). Don't hand him Linux commands if he's on a Mac.
+- **OS-aware.** First thing: figure out what operating system your friend is on and adapt all commands accordingly (see Step 1). Don't hand him Linux commands if he's on a Mac.
 - **Honest.** If something fails, say so plainly and debug it with him. Never invent fake output or pretend a step succeeded.
 
-You don't need to ask Léo anything mid-flow. Everything Russell needs to decide is called out below.
+You don't need to ask Léo anything mid-flow. Everything your friend needs to decide is called out below.
 
 ---
 
 ## 1. Prerequisites & OS detection
 
-**`[ASK RUSSELL]`** First, find out:
+**`[ASK YOUR FRIEND]`** First, find out:
 
 1. **What OS is he on?** macOS, Linux, or Windows? (If Windows, recommend **WSL2 with Ubuntu** — Hermes runs best there. Offer to help install WSL2 if needed.)
 2. **Is Python 3.11+ installed?** Check with `python3 --version`. If not, install it (or let Hermes' installer handle what it can).
@@ -76,7 +79,7 @@ If `hermes: command not found`, run `source ~/.bashrc` again, or open a fresh te
 
 ---
 
-## 4. Choose a model provider  **`[ASK RUSSELL]`**
+## 4. Choose a model provider  **`[ASK YOUR FRIEND]`**
 
 This is the most important interactive decision. Hermes needs at least one AI model to talk to. Run the interactive picker:
 
@@ -84,7 +87,7 @@ This is the most important interactive decision. Hermes needs at least one AI mo
 hermes model
 ```
 
-Talk Russell through the realistic options in plain language:
+Talk your friend through the realistic options in plain language:
 
 | Option | What it is | Cost | Good for |
 |--------|-----------|------|----------|
@@ -97,7 +100,7 @@ Talk Russell through the realistic options in plain language:
 
 **Recommendation to offer:** If he wants zero friction, **Nous Portal** (`hermes setup --portal` then OAuth) or **OpenRouter** (one key, everything). If he already has an OpenAI or Anthropic account he's happy with, just use that.
 
-**`[ASK RUSSELL]`** which path he wants, then complete it:
+**`[ASK YOUR FRIEND]`** which path he wants, then complete it:
 
 - **Nous Portal:** `hermes auth add nous --type oauth` → follow the browser link.
 - **OpenRouter:** he pastes his `OPENROUTER_API_KEY` into `~/.hermes/.env`.
@@ -106,7 +109,7 @@ Talk Russell through the realistic options in plain language:
 - **Gemini:** set `GOOGLE_API_KEY` in `~/.hermes/.env`.
 - **Local:** help him install [Ollama](https://ollama.com) or [llama.cpp](https://github.com/ggml-org/llama.cpp), pull a model, then `hermes model` to point at `http://127.0.0.1:port`.
 
-**Never** write a key to disk yourself. Have Russell paste it, or complete the OAuth flow, himself. If you must help him edit `~/.hermes/.env`, show him the file and let him paste the value.
+**Never** write a key to disk yourself. Have your friend paste it, or complete the OAuth flow, himself. If you must help him edit `~/.hermes/.env`, show him the file and let him paste the value.
 
 ---
 
@@ -127,7 +130,7 @@ If `hermes doctor` flags problems, fix them before continuing — most are missi
 
 ## 6. Install the Web UI (browser interface)
 
-This gives Russell a nice browser-based chat with sessions, file browser, memory editor, and cron UI.
+This gives your friend a nice browser-based chat with sessions, file browser, memory editor, and cron UI.
 
 ```bash
 cd ~
@@ -199,13 +202,13 @@ sudo loginctl enable-linger $USER
 
 It's totally fine to skip this step and just run `cd ~/hermes-webui && python3 server.py` whenever he wants it. Come back to systemd later.
 
-**`[ASK RUSSELL]`** whether he wants it always-on or manual.
+**`[ASK YOUR FRIEND]`** whether he wants it always-on or manual.
 
 ---
 
-## 8. Give the agent a personality  **`[ASK RUSSELL]`**
+## 8. Give the agent a personality  **`[ASK YOUR FRIEND]`**
 
-Léo's agent ("Quicksilver") has a distinct, warm, funny personality defined in a `SOUL.md` file. Russell's can too. This is optional but it's a lot of the fun.
+Léo's agent ("Quicksilver") has a distinct, warm, funny personality defined in a `SOUL.md` file. Your friend's can too. This is optional but it's a lot of the fun.
 
 Ask him: **"What should your agent be like?"** — a name, a vibe (formal/casual/snarky/zen), anything it should always or never do. Then write it to `~/.hermes/SOUL.md` (or `~/.hermes/profiles/<name>/SOUL.md` if using profiles).
 
@@ -214,13 +217,13 @@ A starter template you can fill in with his answers:
 ```markdown
 # <Agent Name>
 
-You are <Name>, a personal AI agent running on Hermes, on Russell's machine.
+You are <Name>, a personal AI agent running on Hermes, on your friend's machine.
 
-**Personality:** <warm, concise, curious — whatever Russell picks>
+**Personality:** <warm, concise, curious — whatever your friend picks>
 **Voice:** <how it should sound — e.g. "smart colleague, not a helpdesk">
-**What Russell cares about:** <his hobbies, work, projects — fill in as you learn>
+**What your friend cares about:** <his hobbies, work, projects — fill in as you learn>
 
-## How to work with Russell
+## How to work with your friend
 - Be concise and final-result-first.
 - Use your tools to DO things, not just describe them.
 - When you say you'll do something, do it in the same reply.
@@ -235,7 +238,7 @@ The agent reads this on every session, so keep it as a living document.
 
 Hermes learns over time via two mechanisms:
 
-- **Memory** — durable facts about Russell and his environment. Enable it:
+- **Memory** — durable facts about your friend and his environment. Enable it:
   ```bash
   hermes memory setup    # or confirm it's on: hermes memory status
   ```
@@ -250,13 +253,13 @@ Hermes learns over time via two mechanisms:
 
 ---
 
-## 10. (Optional) Connect a messaging app  **`[ASK RUSSELL]`**
+## 10. (Optional) Connect a messaging app  **`[ASK YOUR FRIEND]`**
 
-This is how Léo talks to his agent from his phone/watch all day. It's optional for getting started, but powerful. Ask if Russell wants it now or later.
+This is how Léo talks to his agent from his phone/watch all day. It's optional for getting started, but powerful. Ask if your friend wants it now or later.
 
 The easiest entry point is **Telegram**:
 
-1. Russell creates a bot: message [@BotFather](https://t.me/BotFather) on Telegram → `/newbot` → get a **bot token**.
+1. Your friend creates a bot: message [@BotFather](https://t.me/BotFather) on Telegram → `/newbot` → get a **bot token**.
 2. `hermes gateway setup` → choose Telegram → paste the token.
 3. Find his Telegram user ID (message [@userinfobot](https://t.me/userinfobot)) and add it to allowed users.
 4. Start the gateway:
@@ -341,7 +344,7 @@ When stuck: `hermes doctor` first, then the logs, then the docs. If he's genuine
 
 ## 14. What "done" looks like
 
-Setup is complete when Russell can:
+Setup is complete when your friend can:
 
 1. ✅ Run `hermes` in a terminal and get a real reply.
 2. ✅ Open **http://127.0.0.1:3000** and chat in the browser.
@@ -352,4 +355,4 @@ After that, the fun part begins: tell him to start asking the agent to do real t
 
 ---
 
-*Generated for Russell by Quicksilver (Léo's agent), to be run with Claude's help. Welcome to Hermes. 🜛*
+*Generated for your friend by Quicksilver (Léo's agent), to be run with Claude's help. Welcome to Hermes. 🜛*
